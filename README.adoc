@@ -1,0 +1,348 @@
+= Digital Pet Simulator
+:toc:
+:toc-placement!:
+:icons: font
+:source-highlighter: rouge
+
+A classic Tamagotchi-style digital pet game written in QBasic.
+
+toc::[]
+
+== Description
+
+Take care of your virtual pet by feeding it, letting it sleep, and playing with it! Keep your pet alive and happy for as long as possible in this nostalgic text-based simulator.
+
+=== Features
+
+* 🐾 Interactive ASCII art pet with mood expressions
+* 📊 Three core stats to manage (Hunger, Energy, Happiness)
+* ⏰ Time-based stat degradation system
+* 🎮 Simple menu-driven interface
+* 💀 Multiple game over conditions
+* 🎨 Visual stat bars using ASCII characters
+
+== System Requirements
+
+* FreeBASIC compiler (recommended) OR
+* QBasic 1.1 (QBASIC.EXE) OR
+* DOSBox with QBasic
+
+Minimal memory requirements - runs on any DOS system or modern computer with FreeBASIC.
+
+== Installation & Running
+
+=== Method 1: FreeBASIC (Recommended)
+
+[source,bash]
+----
+# Install FreeBASIC from https://www.freebasic.net/
+
+# Compile the code
+fbc -lang qb digipet.bas
+
+# Run the executable
+./digipet        # Linux/Mac
+digipet.exe      # Windows
+----
+
+=== Method 2: Classic QBasic in DOSBox
+
+[source,bash]
+----
+# In DOSBox:
+mount c c:\your\folder\path
+c:
+qbasic /run digipet.bas
+----
+
+NOTE: For classic QBasic, remove the `#lang "qb"` line from the source code.
+
+=== Method 3: QBasic IDE
+
+. Start QBasic: `qbasic`
+. Press `ALT+F` (File menu)
+. Select "Open" and choose `digipet.bas`
+. Press `SHIFT+F5` to run
+
+== How to Play
+
+=== Game Objective
+
+Keep your digital pet alive and happy for as long as possible by managing three core statistics.
+
+=== Pet Statistics
+
+[cols="1,3,2"]
+|===
+|Stat |Description |Range
+
+|*Hunger*
+|How hungry your pet is. Increases over time.
+|0-100
+
+|*Energy*
+|How energetic your pet is. Decreases over time.
+|0-100
+
+|*Happiness*
+|How happy your pet is. Decreases over time.
+|0-100
+|===
+
+=== Available Actions
+
+==== 1. Feed Pet
+
+Gives your pet food to reduce hunger.
+
+* ✅ Decreases: Hunger (-20)
+* ⚠️ Side effects: Energy (-5), Happiness (+5)
+
+==== 2. Let Pet Sleep
+
+Allows your pet to rest and recover energy.
+
+* ✅ Increases: Energy (+30), Happiness (+10)
+* ⚠️ Side effect: Hunger (+10) while sleeping
+
+==== 3. Play with Pet
+
+Have fun with your pet to boost happiness.
+
+* ✅ Increases: Happiness (+25)
+* ⚠️ Costs: Energy (-20), Hunger (+15)
+* ❌ Requires: At least 15 energy
+
+==== 4. Check Status
+
+Displays current stats without making any changes.
+
+==== 5. Quit Game
+
+Exit the game with confirmation prompt.
+
+=== Time Mechanics
+
+Time passes automatically with each turn:
+
+* Every *3 turns*, automatic stat changes occur:
+** Hunger: +5
+** Energy: -3
+** Happiness: -2
+
+=== Game Over Conditions
+
+Your pet will run away if any of these conditions are met:
+
+[WARNING]
+====
+* *Starvation*: Hunger reaches 95 or higher
+* *Exhaustion*: Energy drops below 5 AND hunger is above 80
+* *Depression*: Happiness drops below 5
+====
+
+== Gameplay Example
+
+[source]
+----
+================================
+      Pixel (Age: 5)
+================================
+
+      (^_^)
+      /| |\
+       | |
+      /   \
+
+--- STATUS ---
+Hunger  : [###.......] 30/100
+Energy  : [########..] 80/100
+Happiness: [#######...] 70/100
+
+* Getting hungry *
+
+--- ACTIONS ---
+1. Feed Pixel
+2. Let Pixel sleep
+3. Play with Pixel
+4. Check status
+5. Quit game
+
+Choose (1-5): _
+----
+
+=== Pet Mood Expressions
+
+Your pet's ASCII art changes based on its condition:
+
+[cols="1,2,2"]
+|===
+|Expression |Condition |Meaning
+
+|`(^_^)`
+|Normal
+|Content and balanced
+
+|`(^o^)!`
+|Happiness > 80
+|Very happy!
+
+|`(T_T)`
+|Happiness < 30
+|Sad and unhappy
+
+|`(- _ -)`
+|Energy < 20
+|Tired and sleepy
+|===
+
+== Strategy Tips
+
+[TIP]
+====
+. *Balance is key* - Don't focus on just one stat!
+. *Feed regularly* - Don't let hunger get too high
+. *Rest matters* - A tired pet can't play
+. *Play often* - Happiness drops faster than you think
+. *Watch the warnings* - The game shows mood alerts when stats are critical
+====
+
+== Technical Details
+
+=== Code Structure
+
+[source]
+----
+Main Loop
+├── Increment age & tick counter
+├── Update stats based on time
+├── Display pet & status
+├── Check game over conditions
+├── Show menu
+└── Process user choice
+----
+
+=== Subroutines
+
+`DrawPet(happiness, energy)`::
+Displays ASCII art based on pet's mood
+
+`DrawBar(label, value)`::
+Creates visual stat bars using `#` and `.` characters
+
+`ShowMood(hunger, energy, happiness)`::
+Displays text warnings about critical stats
+
+`Pause()`::
+Simple "press any key" pause function
+
+=== Compatibility Notes
+
+* Written in QBasic-compatible syntax
+* Uses `#lang "qb"` directive for FreeBASIC
+* Only standard QBasic features used:
+** `INPUT$()` for single-key input
+** `CHR$()` for ASCII characters
+** `SELECT CASE` for menu handling
+** Standard screen functions (`CLS`, `PRINT`)
+* No file I/O for maximum compatibility
+* Pure ASCII characters - no UTF-8 dependencies
+
+== File Structure
+
+[source]
+----
+qbasic-digital-pet/
+├── digipet.bas       # Main game source code
+├── README.adoc       # This file
+└── digipet.exe       # Compiled executable (after build)
+----
+
+== Building from Source
+
+[source,bash]
+----
+# Clone or download the project
+cd qbasic-digital-pet
+
+# Compile with FreeBASIC
+fbc -lang qb digipet.bas
+
+# Run
+./digipet
+----
+
+== Known Limitations
+
+* No save/load feature (game state resets on exit)
+* No real-time clock (turn-based only)
+* Stats are capped at 0-100 range
+* Single pet only (no multiple pets)
+* No sound effects
+
+== Future Enhancement Ideas
+
+Potential improvements for contributors:
+
+. Add random events (pet finds toy, refuses food)
+. Implement save/load system with file I/O
+. Add "sickness" mechanic
+. Create multiple pet types with different personalities
+. Add mini-games for the "play" action
+. Track high scores (longest survival time)
+. Add color support (if platform supports it)
+. Implement pet evolution/growth stages
+
+== Troubleshooting
+
+=== Compilation Errors
+
+[qanda]
+Error: "Non UTF-8 characters found"::
+Make sure you're using the clean version with only ASCII characters. No fancy block characters should be in the source.
+
+Error: "Expected '=' found 'CALL'"::
+You're compiling without QB mode. Use `fbc -lang qb digipet.bas`
+
+Error: "Suffixes are only valid in -lang qb"::
+Add `#lang "qb"` to the first line or compile with `-lang qb` flag
+
+=== Runtime Issues
+
+[qanda]
+Pet died too quickly::
+You need to take action more frequently! Don't wait too long between turns.
+
+Can't play with pet::
+Check the energy level - your pet needs at least 15 energy to play.
+
+Game is too easy/hard::
+You can modify the stat change rates in the source code. Look for the values in the time tick section.
+
+== Version History
+
+*Version 1.0* (2025)::
+* Initial release
+* Core stats system (Hunger, Energy, Happiness)
+* 5 player actions
+* ASCII art display with mood changes
+* Game over conditions
+* Mood warning system
+
+== License
+
+This is a educational/demonstration project. Feel free to modify and share!
+
+== Author
+
+Created as a classic QBasic programming example, inspired by 1990s virtual pet games like Tamagotchi.
+
+== Credits
+
+* Inspired by: Bandai Tamagotchi (1996)
+* Platform: QBasic 1.1 / FreeBASIC
+* ASCII art: Original designs for this project
+
+---
+
+Last updated: {docdate}
